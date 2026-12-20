@@ -59,12 +59,45 @@ export function Header({
             }}
             className="inline-flex items-center gap-2 min-w-0 group"
           >
-            <span
+            <svg
               aria-hidden="true"
-              className="w-6 h-6 rounded-[6px] bg-[#173F35] text-[#D7ED91] font-editorial italic text-sm flex items-center justify-center shrink-0"
+              viewBox="0 0 24 24"
+              className="w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              fill="none"
             >
-              P
-            </span>
+              <rect width="24" height="24" rx="6" fill="#173F35" />
+              {/* Rising adoption trajectory (44% -> 84%) */}
+              <path
+                d="M6.8 11.4L16.4 6.6"
+                stroke="#D7ED91"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="5.6"
+                cy="12"
+                r="1.9"
+                fill="#173F35"
+                stroke="#D7ED91"
+                strokeWidth="1.75"
+              />
+              <circle cx="18" cy="5.8" r="2.3" fill="#D7ED91" />
+              {/* Unresolved paid-conversion plateau */}
+              <path
+                d="M4.8 17.6H8.4M11 17.6H14.2"
+                stroke="#F1A58C"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="18"
+                cy="17.6"
+                r="2.1"
+                fill="#173F35"
+                stroke="#F1A58C"
+                strokeWidth="1.75"
+              />
+            </svg>
             <span className="text-[14px] sm:text-[15px] font-bold tracking-tight text-[#20231F] group-hover:text-[#173F35] transition-colors truncate">
               <span className="min-[440px]:hidden">The AI Paradox</span>
               <span className="hidden min-[440px]:inline">The AI Subscription Paradox</span>
