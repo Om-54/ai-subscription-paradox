@@ -18,7 +18,7 @@ export function buildExecutiveSummaryMarkdown(importedCount: number): string {
     `- **Project Type:** ${PROJECT_META.projectType}`,
     `- **Status:** ${PROJECT_META.statusLabel}`,
     `- **Interactive Case Study URL:** ${PROJECT_META.liveCaseStudyUrl}`,
-    `- **Main Portfolio:** ${PROJECT_META.portfolioUrl}`,
+    `- **Growth Portfolio:** ${PROJECT_META.portfolioUrl.trim() || 'Pending Growth portfolio attachment (left blank)'}`,
     `- **Geography:** ${PROJECT_META.geography}`,
     `- **Last Updated:** ${PROJECT_META.lastUpdated}`,
     `- **Pricing Snapshot Date:** ${PRICING_VERIFIED_DATE} (live pricing subject to updates)`,

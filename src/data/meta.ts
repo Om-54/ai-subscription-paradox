@@ -10,7 +10,7 @@ export const PROJECT_META = {
   projectType: 'Independent Growth Strategy & Monetization Case Study',
   statusLabel: 'Secondary Research Conducted · Primary Validation Pending',
   geography: 'India (primary fieldwork: Nagpur & surrounding regions)',
-  portfolioUrl: import.meta.env.VITE_PORTFOLIO_URL || 'https://om-54.github.io/',
+  portfolioUrl: import.meta.env.VITE_PORTFOLIO_URL || '',
   liveCaseStudyUrl: 'https://om-54.github.io/ai-subscription-paradox/',
   githubRepoUrl: 'https://github.com/Om-54/ai-subscription-paradox',
   researchPeriod: 'December 2026 onward',

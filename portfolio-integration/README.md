@@ -7,7 +7,7 @@ This package contains everything needed to link **The AI Subscription Paradox** 
 - **Source project:** `ai-subscription-paradox/`
 - **Production static build:** `case-studies/ai-subscription-paradox/`
 - The Vite configuration uses `base: './'`, so JS chunks, CSS, SVG/PNG previews, downloadable CSV template, and static executive brief PDF resolve correctly from the nested `/case-studies/ai-subscription-paradox/` route without hardcoded localhost URLs.
-- The **Back to portfolio** links inside Header & Footer target `../../index.html`.
+- The **Portfolio** / **Back to portfolio** slot inside Header & Footer is intentionally left blank until the dedicated Growth portfolio is attached.
 
 ## 2. Recommended Portfolio Card Copy
 

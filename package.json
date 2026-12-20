@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:portfolio": "VITE_BASE_PATH=./ VITE_PORTFOLIO_URL=../../index.html tsc -b && VITE_BASE_PATH=./ VITE_PORTFOLIO_URL=../../index.html vite build && rm -rf ../case-studies/ai-subscription-paradox && mkdir -p ../case-studies/ai-subscription-paradox && cp -r dist/* ../case-studies/ai-subscription-paradox/",
+    "build:portfolio": "VITE_BASE_PATH=./ VITE_PORTFOLIO_URL= tsc -b && VITE_BASE_PATH=./ VITE_PORTFOLIO_URL= vite build && rm -rf ../case-studies/ai-subscription-paradox && mkdir -p ../case-studies/ai-subscription-paradox && cp -r dist/* ../case-studies/ai-subscription-paradox/",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:math": "node --experimental-strip-types src/utils/simulatorMath.test.ts",

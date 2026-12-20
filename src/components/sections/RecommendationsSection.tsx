@@ -345,13 +345,26 @@ export function RecommendationsSection({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 no-print">
-              <a
-                href={PROJECT_META.portfolioUrl}
-                className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-[#DAD4C4] text-[#20231F] text-xs font-bold hover:border-[#20231F] transition-colors whitespace-nowrap"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                <span>Back to portfolio</span>
-              </a>
+              {PROJECT_META.portfolioUrl.trim() ? (
+                <a
+                  href={PROJECT_META.portfolioUrl.trim()}
+                  className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-[#DAD4C4] text-[#20231F] text-xs font-bold hover:border-[#20231F] transition-colors whitespace-nowrap"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+                  <span>Back to portfolio</span>
+                </a>
+              ) : (
+                <a
+                  role="link"
+                  aria-disabled="true"
+                  title="Growth portfolio will be attached here later"
+                  onClick={(e) => e.preventDefault()}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-[#DAD4C4] text-[#565A52]/80 text-xs font-bold cursor-default select-none whitespace-nowrap"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to portfolio</span>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => setRefDrawerOpen(true)}

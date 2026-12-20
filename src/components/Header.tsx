@@ -18,6 +18,8 @@ export function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduced = useReducedMotion();
+  const portfolioUrl = PROJECT_META.portfolioUrl.trim();
+  const hasPortfolioLink = portfolioUrl.length > 0;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -38,16 +40,29 @@ export function Header({
       }`}
     >
       <div className="editorial-container px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Left: Subtle Back to Portfolio + Case Study Title */}
+        {/* Left: Subtle Back to Portfolio (blank until Growth portfolio is attached) + Case Study Title */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
-          <a
-            href={PROJECT_META.portfolioUrl}
-            title="Back to Omprakash Rahangdale's Portfolio"
-            className="group hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#565A52] hover:text-[#173F35] transition-colors shrink-0"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-            <span>Portfolio</span>
-          </a>
+          {hasPortfolioLink ? (
+            <a
+              href={portfolioUrl}
+              title="Back to Growth Portfolio"
+              className="group hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#565A52] hover:text-[#173F35] transition-colors shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <span>Portfolio</span>
+            </a>
+          ) : (
+            <a
+              role="link"
+              aria-disabled="true"
+              title="Growth portfolio will be attached here later"
+              onClick={(e) => e.preventDefault()}
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#565A52]/75 cursor-default select-none shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Portfolio</span>
+            </a>
+          )}
           <span className="hidden sm:inline text-[#DAD4C4]" aria-hidden="true">
             /
           </span>
@@ -218,13 +233,26 @@ export function Header({
                   );
                 })}
               </ul>
-              <a
-                href={PROJECT_META.portfolioUrl}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#173F35] pt-1"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to portfolio</span>
-              </a>
+              {hasPortfolioLink ? (
+                <a
+                  href={portfolioUrl}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#173F35] pt-1"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to portfolio</span>
+                </a>
+              ) : (
+                <a
+                  role="link"
+                  aria-disabled="true"
+                  title="Growth portfolio will be attached here later"
+                  onClick={(e) => e.preventDefault()}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#565A52]/75 cursor-default select-none pt-1"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to portfolio</span>
+                </a>
+              )}
             </div>
           </motion.nav>
         )}

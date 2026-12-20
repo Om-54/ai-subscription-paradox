@@ -1,6 +1,6 @@
 # Portfolio Integration Guide — The AI Subscription Paradox
 
-Use this package to attach **The AI Subscription Paradox** to the main portfolio website (`https://om-54.github.io/`) at any time without modifying case-study internals.
+Use this package to attach **The AI Subscription Paradox** to your upcoming Growth portfolio website at any time without modifying case-study internals (and without linking to the separate Social Media Strategist portfolio).
 
 ---
 
