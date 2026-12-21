@@ -143,25 +143,24 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
             initial={reduced ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reduced ? 0 : 0.4, delay: 0.55 }}
-            className="mt-5 py-2.5 border-y border-[#DAD4C4] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#565A52]"
+            className="mt-5 py-2.5 border-y border-[#DAD4C4] flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] min-[1480px]:text-xs text-[#565A52]"
           >
-            <span>
+            <span className="whitespace-nowrap">
               By <strong className="font-semibold text-[#20231F]">{PROJECT_META.author}</strong>
             </span>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#20231F]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#20231F] whitespace-nowrap sm:before:content-['·'] sm:before:mr-0.5 sm:before:text-[#565A52]">
               <span className="w-2 h-2 rounded-full bg-[#F5D66D] border border-[#20231F]/40" />
               {importedCount > 0 ? `Primary data: n=${importedCount}` : 'Fieldwork pending'}
             </span>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <span>{PROJECT_META.readingTime}</span>
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="whitespace-nowrap sm:before:content-['·'] sm:before:mr-2 sm:before:text-[#565A52]">
+              {PROJECT_META.readingTime}
+            </span>
             <a
               href={PROJECT_META.resumePath}
               target="_blank"
               rel="noopener noreferrer"
               title="Open Growth Strategy Resume (PDF)"
-              className="inline-flex items-center gap-0.5 font-semibold text-[#173F35] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#173F35] hover:underline whitespace-nowrap xl:border-l xl:border-[#DAD4C4] xl:pl-2"
             >
               <span>Resume (PDF)</span>
               <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
