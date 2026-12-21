@@ -2,11 +2,13 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
+  ArrowUpRight,
   BookOpen,
   ChevronDown,
   ChevronUp,
   Download,
   ExternalLink,
+  FileText,
   Search,
   UserCheck,
 } from 'lucide-react';
@@ -351,7 +353,7 @@ export function RecommendationsSection({
                   className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-[#DAD4C4] text-[#20231F] text-xs font-bold hover:border-[#20231F] transition-colors whitespace-nowrap"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                  <span>Back to portfolio</span>
+                  <span>Growth Portfolio</span>
                 </a>
               ) : (
                 <a
@@ -365,6 +367,16 @@ export function RecommendationsSection({
                   <span>Back to portfolio</span>
                 </a>
               )}
+              <a
+                href={PROJECT_META.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-[8px] border border-[#DAD4C4] text-[#173F35] text-xs font-bold hover:border-[#173F35] transition-colors whitespace-nowrap"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Growth Resume (PDF)</span>
+                <ArrowUpRight className="w-3 h-3 opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
               <button
                 type="button"
                 onClick={() => setRefDrawerOpen(true)}

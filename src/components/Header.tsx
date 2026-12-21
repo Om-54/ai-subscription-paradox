@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, Download, Menu, X } from 'lucide-react';
+import { ArrowLeft, Download, FileText, Menu, X } from 'lucide-react';
 import { PROJECT_META, SECTIONS } from '../data/meta';
 import { EDITORIAL_EASE } from './MotionPrimitives';
 
@@ -40,16 +40,16 @@ export function Header({
       }`}
     >
       <div className="editorial-container px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Left: Subtle Back to Portfolio (blank until Growth portfolio is attached) + Case Study Title */}
+        {/* Left: Back to Growth Portfolio + Case Study Title */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
           {hasPortfolioLink ? (
             <a
               href={portfolioUrl}
-              title="Back to Growth Portfolio"
-              className="group hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#565A52] hover:text-[#173F35] transition-colors shrink-0"
+              title="Back to The Growth Lab — Omprakash Rahangdale's Growth Portfolio"
+              className="group hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#565A52] hover:text-[#173F35] transition-colors shrink-0 whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-              <span>Portfolio</span>
+              <span><span className="hidden xl:inline">Growth </span>Portfolio</span>
             </a>
           ) : (
             <a
@@ -114,14 +114,14 @@ export function Header({
               />
             </svg>
             <span className="text-[14px] sm:text-[15px] font-bold tracking-tight text-[#20231F] group-hover:text-[#173F35] transition-colors truncate">
-              <span className="min-[440px]:hidden">The AI Paradox</span>
-              <span className="hidden min-[440px]:inline">The AI Subscription Paradox</span>
+              <span className="min-[440px]:hidden lg:inline xl:hidden">The AI Paradox</span>
+              <span className="hidden min-[440px]:inline lg:hidden xl:inline">The AI Subscription Paradox</span>
             </span>
           </a>
         </div>
 
         {/* Center: Clean Section Anchor Links with Animated Underline Marker */}
-        <nav aria-label="Primary sections" className="hidden lg:flex items-center gap-5 h-full">
+        <nav aria-label="Primary sections" className="hidden lg:flex items-center gap-3.5 xl:gap-5 h-full">
           {SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
@@ -233,26 +233,37 @@ export function Header({
                   );
                 })}
               </ul>
-              {hasPortfolioLink ? (
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                {hasPortfolioLink ? (
+                  <a
+                    href={portfolioUrl}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#173F35]"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back to Growth Portfolio</span>
+                  </a>
+                ) : (
+                  <a
+                    role="link"
+                    aria-disabled="true"
+                    title="Growth portfolio will be attached here later"
+                    onClick={(e) => e.preventDefault()}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#565A52]/75 cursor-default select-none"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back to portfolio</span>
+                  </a>
+                )}
                 <a
-                  href={portfolioUrl}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#173F35] pt-1"
+                  href={PROJECT_META.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173F35] hover:underline"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back to portfolio</span>
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Growth Resume (PDF)</span>
                 </a>
-              ) : (
-                <a
-                  role="link"
-                  aria-disabled="true"
-                  title="Growth portfolio will be attached here later"
-                  onClick={(e) => e.preventDefault()}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#565A52]/75 cursor-default select-none pt-1"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back to portfolio</span>
-                </a>
-              )}
+              </div>
             </div>
           </motion.nav>
         )}

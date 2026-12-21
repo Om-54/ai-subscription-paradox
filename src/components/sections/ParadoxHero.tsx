@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECT_META } from '../../data/meta';
 import { EDITORIAL_EASE } from '../MotionPrimitives';
 import { DrawnUnderline } from '../illustrations/StickerSystem';
@@ -143,7 +143,7 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
             initial={reduced ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: reduced ? 0 : 0.4, delay: 0.55 }}
-            className="mt-5 py-2.5 border-y border-[#DAD4C4] flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-[#565A52]"
+            className="mt-5 py-2.5 border-y border-[#DAD4C4] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#565A52]"
           >
             <span>
               By <strong className="font-semibold text-[#20231F]">{PROJECT_META.author}</strong>
@@ -155,6 +155,17 @@ export function ParadoxHero({ importedCount }: { importedCount: number }) {
             </span>
             <span className="hidden sm:inline" aria-hidden="true">·</span>
             <span>{PROJECT_META.readingTime}</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <a
+              href={PROJECT_META.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open Growth Strategy Resume (PDF)"
+              className="inline-flex items-center gap-0.5 font-semibold text-[#173F35] hover:underline whitespace-nowrap"
+            >
+              <span>Resume (PDF)</span>
+              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+            </a>
           </motion.div>
 
           {/* Immediate Clear CTAs */}

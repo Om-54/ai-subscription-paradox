@@ -5,7 +5,7 @@
 **Exploring AI adoption, student willingness to pay and sustainable monetization strategies.**
 
 - **Live Case Study:** [https://om-54.github.io/ai-subscription-paradox/](https://om-54.github.io/ai-subscription-paradox/)
-- **Author:** Omprakash Rahangdale (Growth portfolio link intentionally left blank until published)
+- **Author:** [Omprakash Rahangdale](https://om-54.github.io/growth-portfolio/) · [Growth Resume (PDF)](./public/assets/Omprakash_Rahangdale_Resume.pdf)
 - **Project Category:** Independent Growth Strategy & Monetization Case Study
 - **Research Status:** Secondary Research Conducted · Primary Validation Pending (`n = 0` local primary survey responses imported yet)
 

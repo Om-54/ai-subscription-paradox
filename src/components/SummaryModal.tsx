@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Download, FileDown, FileText, Printer, X } from 'lucide-react';
+import { ArrowUpRight, Download, FileDown, FileText, Printer, X } from 'lucide-react';
 import { PROJECT_META } from '../data/meta';
 import { buildExecutiveSummaryMarkdown, downloadTextFile } from '../utils/exportSummary';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -155,6 +155,15 @@ export function SummaryModal({
                 <Download className="w-3.5 h-3.5" />
                 Markdown (.md)
               </button>
+              <a
+                href={PROJECT_META.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[8px] border border-[#173F35]/35 text-[#173F35] hover:border-[#173F35] text-xs font-bold transition-colors"
+              >
+                Growth Resume (PDF)
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
               <button
                 type="button"
                 onClick={handlePrintFullReport}
